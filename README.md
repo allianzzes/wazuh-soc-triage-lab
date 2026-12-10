@@ -30,7 +30,7 @@ The lab consists of a centralized Wazuh server (Manager, Indexer, and Dashboard)
   * **MITRE Technique:** `T1110` (Brute Force)
   * **Source IP:** `127.0.0.1`
   * **Target User:** `invaliduser`
-  ![Scenario 1 - SSH Brute Force Alert](screenshots/scenario-1-ssh-bruteforce.png)
+  ![Scenario 1 - SSH Brute Force Alert](screenshots/scenario-1-ssh-bruteforce.png.png)
  Repeated `Failed password for invalid user` entries in `/var/log/auth.log` triggered Rule `5710`, surfacing invalid-user login attempts alongside `T1110` context for quick triage.
 
 ---
@@ -49,9 +49,8 @@ The lab consists of a centralized Wazuh server (Manager, Indexer, and Dashboard)
 * **Triage & Investigation (`File Integrity Monitoring → Events`):**
   * **Rule IDs:** `554` (File added), `550` (Integrity checksum changed / modified), `553` (File deleted)
   * **Monitored Path:** `/tmp/fim_lab/fim_test_file.txt`
-  * **Integrity Verification:** Captured SHA-256 hash values from the recorded FIM events
-  ![Scenario 2 - File Integrity Monitoring Events](screenshots/scenario-2-fim-events.png)
-Enabling `realtime="yes"` leverages `inotify` on Linux to report file additions (`554`), modifications (`550`), and deletions (`553`) immediately rather than waiting for scheduled scans, preserving SHA-256 hash visibility for triage.
+  ![Scenario 2 - File Integrity Monitoring Events](screenshots/screenshotsscenario-2-fim-events.png.png)
+Enabling `realtime="yes"` leverages `inotify` on Linux to report file additions (`554`), modifications (`550`), and deletions (`553`) all verified in the dashboard..
 
 ---
 
@@ -64,7 +63,8 @@ Enabling `realtime="yes"` leverages `inotify` on Linux to report file additions 
   * **Filtered Agent:** Kali Linux Endpoint
   * **Severity Scope:** `Critical` / `High`
   * **Detected Identifier:** `CVE-2026-106443` (evaluated via Syscollector package inventory rather than a single rule ID)
-  ![Scenario 3 - Vulnerability Detection Inventory](screenshots/scenario-3-vulnerability-detection.png)
+  ![Scenario 3 - Vulnerability Detection Inventory](screenshots/screenshotsscenario-3-vulnerability-detection.png.png)
+
 Unlike log-based rules such as `5710` or FIM rules `550`/`553`/`554`, Vulnerability Detection maps installed packages from Syscollector against CVE intelligence (`CVE-2026-106443`), helping analysts prioritize high-risk package exposure proactively.
 
 ---
