@@ -63,6 +63,7 @@ Enabling `realtime="yes"` leverages `inotify` on Linux to report file additions 
   * **Filtered Agent:** Kali Linux Endpoint
   * **Severity Scope:** `Critical` / `High`
   * **Detected Identifier:** `CVE-2026-106443` (evaluated via Syscollector package inventory rather than a single rule ID)
+
   ![Scenario 3 - Vulnerability Detection Inventory](screenshots/screenshotsscenario-3-vulnerability-detection.png.png)
 
 Unlike log-based rules such as `5710` or FIM rules `550`/`553`/`554`, Vulnerability Detection maps installed packages from Syscollector against CVE intelligence (`CVE-2026-106443`), helping analysts prioritize high-risk package exposure proactively.
